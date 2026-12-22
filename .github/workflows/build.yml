@@ -12,7 +12,9 @@ jobs:
       matrix:
         module:
           - spring-aws-api-floci
+          - spring-azure-api-floci
           - spring-azure-api-native
+          - spring-gcp-api-floci
           - spring-gcp-api-native
 
     steps:

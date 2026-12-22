@@ -6,6 +6,8 @@ rootProject.name = "kotlin-spring-cloud-apps"
 
 include(
     "spring-aws-api-floci",
+    "spring-azure-api-floci",
     "spring-azure-api-native",
+    "spring-gcp-api-floci",
     "spring-gcp-api-native"
 )

@@ -2,7 +2,7 @@ package bitxon.cloud.spring.gcp.api
 
 import bitxon.cloud.spring.gcp.api.database.Student
 import bitxon.cloud.spring.gcp.api.storage.Diploma
-import bitxon.cloud.spring.gcp.api.testcontainers.PubSubEmulatorContainerExt
+import bitxon.cloud.spring.gcp.api.testutil.PubSubWriter
 import io.restassured.RestAssured
 import io.restassured.common.mapper.TypeRef
 import io.restassured.http.ContentType
@@ -24,7 +24,7 @@ class GcpApplicationTests {
 	@LocalServerPort
 	private val port: Int = 0
 	@Autowired
-	lateinit var pubSubContainer: PubSubEmulatorContainerExt
+	lateinit var pubSubWriter: PubSubWriter
 
 	@BeforeEach
 	fun setUp() {
@@ -90,7 +90,7 @@ class GcpApplicationTests {
 
 	@Test
 	fun studentsPubSubModify() {
-		pubSubContainer.publish("""{"id":"101","name":"Tom","status":"A"}""")
+		pubSubWriter.send("""{"id":"101","name":"Tom","status":"A"}""")
 
 		val expectedStudent = Student("101", "Tom", "A")
 

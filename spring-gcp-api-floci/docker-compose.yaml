@@ -1,0 +1,8 @@
+services:
+  floci-gcp:
+    image: floci/floci-gcp:0.16.0-compat # -compat bundles curl/gcloud for init scripts
+    container_name: floci-gcp
+    ports:
+      - "127.0.0.1:4588:4588" # all GCP APIs (gRPC + REST)
+    volumes:
+      - "./src/test/resources/scripts:/etc/floci-gcp/init/ready.d"
