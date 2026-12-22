@@ -5,7 +5,7 @@ plugins {
 rootProject.name = "kotlin-spring-cloud-apps"
 
 include(
-    "spring-aws",
-    "spring-azure",
-    "spring-gcp"
+    "spring-aws-api-floci",
+    "spring-azure-api-native",
+    "spring-gcp-api-native"
 )

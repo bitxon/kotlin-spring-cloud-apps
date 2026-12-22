@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: spring-gcp-api-native
+  cloud:
+    gcp:
+      project-id: your-project-id
+      development-mode: true # Custom property to enable smooth integration with emulators
+      secretmanager:
+        enabled: false
+      firestore:
+        emulator.enabled: true
+        host-port: localhost:8091
+      pubsub:
+        emulator-host: localhost:8092
+      storage:
+        host: http://0.0.0.0:8093
+

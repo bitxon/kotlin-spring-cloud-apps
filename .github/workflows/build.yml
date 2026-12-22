@@ -10,7 +10,7 @@ jobs:
     strategy:
       max-parallel: 1
       matrix:
-        module: [ spring-aws, spring-azure, spring-gcp ]
+        module: [ spring-aws-api-floci, spring-azure-api-native, spring-gcp-api-native ]
 
     steps:
       - uses: actions/checkout@v4
