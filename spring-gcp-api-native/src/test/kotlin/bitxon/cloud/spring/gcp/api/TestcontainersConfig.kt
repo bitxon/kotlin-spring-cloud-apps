@@ -24,7 +24,9 @@ class TestcontainersConfig {
             registry.add("spring.cloud.gcp.development-mode") { true }
             // Firestore
             registry.add("spring.cloud.gcp.firestore.host-port") { firestoreContainer.emulatorEndpoint }
-            registry.add("spring.cloud.gcp.firestore.emulator.enabled") { "true" } // TODO why this is not working? Why i have to specify it in Yaml?
+            // registry.add("spring.cloud.gcp.firestore.emulator.enabled") { "true" }
+            // `firestore.emulator.enabled` must stay in application.yaml: it drives @ConditionalOnProperty,
+            // evaluated before DynamicPropertyRegistrar values are applied
             // Pub/Sub
             registry.add("spring.cloud.gcp.pubsub.emulator-host") { pubSubContainer.emulatorEndpoint }
             // Storage

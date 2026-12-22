@@ -1,7 +1,7 @@
 plugins {
-    kotlin("jvm") version "2.3.20"
-    kotlin("plugin.spring") version "2.3.20"
-    id("org.springframework.boot") version "4.0.5"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.spring") version "2.5.0"
+    id("org.springframework.boot") version "4.2.1"
     id("io.spring.dependency-management") version "1.1.7"
 }
 
@@ -16,8 +16,7 @@ java {
 kotlin {
     compilerOptions {
         freeCompilerArgs.addAll(
-            "-Xjsr305=strict", // treat JSR-305 nullability annotations as strict
-            "-Xannotation-default-target=param-property" // apply annotations to both param and property (needed for Spring Data, Jackson reflection)
+            "-Xjsr305=strict" // treat JSR-305 nullability annotations as strict
         )
     }
 }
@@ -26,7 +25,7 @@ repositories {
     mavenCentral()
 }
 
-extra["springCloudAzureVersion"] = "7.1.0"
+extra["springCloudAzureVersion"] = "7.5.0"
 
 dependencyManagement {
     imports {
@@ -43,7 +42,6 @@ dependencies {
 //    implementation("com.azure.spring:spring-cloud-azure-starter-actuator")
     implementation("com.azure.spring:spring-cloud-azure-starter-data-cosmos")
     implementation("com.azure.spring:spring-cloud-azure-starter-storage")
-    implementation("com.azure.spring:spring-cloud-azure-starter-integration-eventhubs") // ??? Remove ???
     implementation("org.springframework.boot:spring-boot-starter-kafka")
 
 
@@ -53,7 +51,7 @@ dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
     testImplementation("org.testcontainers:testcontainers-junit-jupiter")
     testImplementation("org.testcontainers:testcontainers-azure")
-    testImplementation("io.rest-assured:rest-assured:6.0.0")
+    testImplementation("io.rest-assured:rest-assured:7.0.1")
     testImplementation("org.assertj:assertj-core")
     testImplementation("org.awaitility:awaitility")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

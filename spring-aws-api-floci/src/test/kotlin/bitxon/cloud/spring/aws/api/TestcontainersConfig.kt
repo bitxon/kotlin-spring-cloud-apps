@@ -15,8 +15,9 @@ class TestcontainersConfig {
     @Bean
     @ServiceConnection
     fun floci(): FlociContainer {
-        return FlociContainer(DockerImageName.parse("floci/floci:1.5.10-aws"))
+        return FlociContainer(DockerImageName.parse("floci/floci:2.7.0-compat"))
             .withCopyToContainer(MountableFile.forClasspathResource("scripts"), "/etc/floci/init/start.d")
+            // -compat image bundles aws cli (needed by init scripts)
             // Floci runs init scripts async after HTTP is up; wait for the last script's output
             // to ensure all resources (DynamoDB table, S3 bucket, SQS queue) are created before tests start
             .waitingFor(Wait.forLogMessage(".*SQS queue created.*", 1))

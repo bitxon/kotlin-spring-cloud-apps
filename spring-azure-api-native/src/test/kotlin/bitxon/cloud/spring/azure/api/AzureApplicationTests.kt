@@ -82,8 +82,8 @@ class AzureApplicationTests {
         assertThat(results).containsExactlyInAnyOrderElementsOf(diplomas)
     }
 
-    // EventHub emulator v2.2.0 does not support Kafka 4.x protocol (kafka-clients 4.1.1
-    // pulled in by spring-boot-starter-kafka via Spring Boot 4.0.x). The ApiVersionsRequest handshake
+    // EventHub emulator (latest image as of 2026-12, built 2026-06) does not support Kafka 4.x protocol
+    // (kafka-clients 4.4.0 pulled in by spring-boot-starter-kafka via Spring Boot 4.2.x). The ApiVersionsRequest handshake
     // fails immediately, making it impossible to produce or consume messages via Kafka against the emulator.
     // Track: https://github.com/Azure/azure-event-hubs-emulator-installer/issues/72
     @Disabled("EventHub emulator v2.2.0 does not support Kafka 4.x protocol")

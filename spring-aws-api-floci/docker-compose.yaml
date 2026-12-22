@@ -1,6 +1,6 @@
 services:
   floci:
-    image: hectorvent/floci:1.5.2-aws
+    image: floci/floci:2.7.0-compat # -compat bundles aws cli for init scripts
     container_name: floci
     ports:
       - "127.0.0.1:4566:4566"
