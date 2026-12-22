@@ -47,3 +47,6 @@ CLAUDE.local.md
 
 ### Mac OS ###
 .DS_Store
+
+### AWS Emulator (per-run CA/truststore) ###
+.aws-emulator

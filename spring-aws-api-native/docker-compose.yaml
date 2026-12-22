@@ -1,0 +1,48 @@
+services:
+  aws-emulator:
+    build: ./src/test/resources/aws-emulator # AWS publishes no prebuilt image
+    image: aws-emulator-local
+    container_name: aws-emulator
+    ports:
+      - "127.0.0.1:9297:9297"
+      - "8001:8001" # dynamodb-admin (shares this network namespace)
+    volumes:
+      - "emulator-home:/home/emulator/.aws/emulator" # per-run CA/truststore, shared with setup
+
+  # AWS Emulator has no init hooks: run the same scripts as tests, once emulator is up
+  setup:
+    image: aws-emulator-local
+    depends_on:
+      - aws-emulator
+    network_mode: "service:aws-emulator" # cert SANs are localhost/127.0.0.1 only
+    user: "0" # write CA/truststore to host dir
+    volumes:
+      - "emulator-home:/home/emulator/.aws/emulator"
+      - "./src/test/resources/scripts:/scripts"
+      - "./.aws-emulator:/out" # CA/truststore for host: bootRun (see build.gradle.kts), aws cli (--ca-bundle)
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        CERTS=$$HOME/.aws/emulator/9297
+        until curl -sf --cacert $$CERTS/ca.pem https://127.0.0.1:9297/__admin/health > /dev/null; do sleep 1; done
+        for script in /scripts/*.sh; do sh "$$script"; done
+        cp $$CERTS/ca.pem $$CERTS/truststore.p12 /out/ && chmod 644 /out/*
+
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin
+    container_name: dynamodb-admin
+    environment:
+      - DYNAMO_ENDPOINT=https://127.0.0.1:9297
+      - NODE_EXTRA_CA_CERTS=/certs/ca.pem # self-signed emulator CA
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+    network_mode: "service:aws-emulator" # cert SANs are localhost/127.0.0.1 only (port 8001 published there)
+    volumes:
+      - "./.aws-emulator:/certs:ro"
+    depends_on:
+      setup:
+        condition: service_completed_successfully # CA copied
+
+volumes:
+  emulator-home:

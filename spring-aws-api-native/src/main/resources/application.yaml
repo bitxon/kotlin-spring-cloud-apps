@@ -1,0 +1,12 @@
+spring:
+  application.name: spring-aws-api-native
+
+  cloud:
+    aws:
+      endpoint: https://127.0.0.1:9297 # HTTPS only; trust via truststore (see build.gradle.kts bootRun)
+      region.static: us-east-1
+      credentials:
+        access-key: test
+        secret-key: test
+      sqs:
+        queue-not-found-strategy: fail
